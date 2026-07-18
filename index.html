@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Preparation Dossier</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600&family=Source+Sans+3:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Source Sans 3', sans-serif; background: #F6F3EC; color: #1F2A3C; margin: 0; }
+  .header { border-bottom: 2px solid #1F2A3C; padding: 28px 32px 20px; }
+  .header-row { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; }
+  .eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 1.5px; color: #B8860B; text-transform: uppercase; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', serif; font-weight: 600; font-size: 30px; margin: 0; }
+  .sub { font-size: 13px; color: #4A5568; margin-top: 4px; }
+  .wrap { padding: 28px 32px; max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+  .section-label { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .section-label span.txt { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 1px; color: #B8860B; text-transform: uppercase; }
+  .section-label .line { flex: 1; height: 1px; background: #D8D2C4; }
+  .card { background: #FFFFFF; border: 1px solid #D8D2C4; border-radius: 6px; padding: 18px; }
+  .note { background: #FFFFFF; border: 1px solid #D8D2C4; border-left: 4px solid #B8860B; border-radius: 4px; padding: 14px 18px; font-size: 14px; line-height: 1.6; color: #33415C; }
+  .phase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+  .phase-btn { text-align: left; cursor: pointer; border: 1px solid #D8D2C4; background: #FFFFFF; color: #1F2A3C; border-radius: 6px; padding: 12px 14px; font-family: inherit; }
+  .phase-btn.active { border: 2px solid #1F2A3C; background: #1F2A3C; color: #F6F3EC; }
+  .phase-range { font-family: 'IBM Plex Mono', monospace; font-size: 11px; opacity: .7; }
+  .phase-title { font-weight: 600; font-size: 14px; margin: 4px 0; }
+  .phase-detail { font-size: 12px; opacity: .8; line-height: 1.4; }
+  .pill { font-size: 13px; padding: 5px 10px; border-radius: 20px; background: #EFEAE0; color: #33415C; display: inline-block; margin: 3px; }
+  .pill-btn { font-size: 13px; padding: 6px 12px; border-radius: 20px; cursor: pointer; border: 1px solid #D8D2C4; background: #FFFFFF; color: #33415C; margin: 3px; font-family: inherit; }
+  .pill-btn.on { border: 1px solid #2F6B4F; background: #2F6B4F; color: #FFFFFF; }
+  input, select, textarea, button { font-family: inherit; }
+  .field { padding: 9px 12px; border-radius: 4px; border: 1px solid #D8D2C4; font-size: 14px; background: #F6F3EC; color: #1F2A3C; }
+  .btn { padding: 9px 18px; border-radius: 4px; border: none; background: #1F2A3C; color: #F6F3EC; font-size: 14px; font-weight: 500; cursor: pointer; }
+  .task-row { display: flex; align-items: center; gap: 10px; padding: 9px 4px; border-top: 1px solid #EFEAE0; }
+  .check { width: 20px; height: 20px; border-radius: 3px; border: 1px solid #B8B4A4; background: transparent; color: #fff; font-size: 12px; line-height: 18px; cursor: pointer; flex-shrink: 0; }
+  .check.done { border-color: #2F6B4F; background: #2F6B4F; }
+  .res-type { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #B8860B; text-transform: uppercase; margin-bottom: 6px; }
+  .res-row { display: flex; gap: 10px; padding: 5px 0; border-top: 1px solid #EFEAE0; font-size: 13px; }
+  .res-subj { color: #8A8776; min-width: 150px; flex-shrink: 0; }
+  .streak-num { font-family: 'Source Serif 4', serif; font-size: 28px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-row">
+    <div>
+      <div class="eyebrow">Federal Public Service Commission · Candidate File</div>
+      <h1>CSS Preparation Dossier</h1>
+      <div class="sub">Candidate: Zoya · CS undergraduate, 5th semester · Sukkur IBA University</div>
+    </div>
+    <div style="text-align:right; font-family:'IBM Plex Mono', monospace; font-size:12px; color:#4A5568;" id="todaySummary"></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="card" id="aiCard">
+    <div class="section-label"><span class="txt">AI guide (optional — needs your own API key)</span><span class="line"></span></div>
+    <div style="font-size:12px; color:#8A8776; margin-bottom:12px; line-height:1.6;">
+      This runs outside Claude.ai, so it needs your own Anthropic API key to work. Get one at console.anthropic.com. Stored only in this browser.
+    </div>
+    <input class="field" id="apiKeyInput" placeholder="sk-ant-... (optional, stored locally)" style="width:100%; margin-bottom:10px;">
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <input class="field" id="aiInput" placeholder="e.g. Maine aaj precis chapter khatam kiya, ab kya karoon?" style="flex:1 1 260px;">
+      <button class="btn" id="askGuideBtn">Ask guide</button>
+    </div>
+    <div id="aiReply" style="margin-top:14px; padding:12px 14px; background:#EFEAE0; border-radius:4px; font-size:13px; line-height:1.6; color:#33415C; display:none;"></div>
+  </div>
+
+  <div class="note">
+    You're in 5th semester — roughly 1.5–2 years before you're CSS-eligible (bachelor's completion required). Use this runway now for Phase 1: reading habit, English writing, subject groundwork, alongside your degree.
+  </div>
+
+  <div>
+    <div class="section-label"><span class="txt">Preparation phase</span><span class="line"></span></div>
+    <div class="phase-grid" id="phaseGrid"></div>
+  </div>
+
+  <div class="card">
+    <div class="section-label" style="margin-bottom:14px;"><span class="txt">Study hours & streak</span><span class="line"></span></div>
+    <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:center;">
+      <div>
+        <div style="font-size:11px; color:#4A5568; text-transform:uppercase;">Current streak</div>
+        <div class="streak-num" id="streakNum">0 days</div>
+      </div>
+      <div style="flex:1; min-width:220px;">
+        <div style="font-size:12px; color:#4A5568; margin-bottom:6px;" id="hoursSummary"></div>
+        <div style="display:flex; gap:8px;">
+          <input class="field" id="hoursInput" type="number" step="0.5" min="0" placeholder="Hours today" style="width:110px;">
+          <button class="btn" id="logHoursBtn">Log today</button>
+          <input class="field" id="targetInput" type="number" step="0.5" min="0" title="Daily target hours" style="width:80px;">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="section-label"><span class="txt">Revision plan · phase-wise</span><span class="line"></span></div>
+    <div id="revisionGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px;"></div>
+  </div>
+
+  <div class="card">
+    <div class="res-type">Resource shelf</div>
+    <div style="font-size:12px; color:#8A8776; margin-bottom:14px; line-height:1.6;">
+      No dedicated CSS-prep podcasts exist in Pakistan currently — Dawn's daily editorial and the channels below are the closest live-format substitute.
+    </div>
+    <div id="resourceList"></div>
+  </div>
+
+  <div>
+    <div class="section-label"><span class="txt">Subjects on file</span><span class="line"></span></div>
+    <div class="card">
+      <div class="res-type">Compulsory · 600 marks fixed</div>
+      <div id="compulsoryPills" style="margin-bottom:18px;"></div>
+      <div class="res-type" id="optionalLabel">Optional</div>
+      <div id="optionalPills"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="section-label"><span class="txt">Daily task ledger</span><span class="line"></span></div>
+    <div class="card">
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+        <input class="field" id="newTaskInput" placeholder="e.g. Solve one precis past paper" style="flex:1 1 220px;">
+        <select class="field" id="newTaskSubject"></select>
+        <button class="btn" id="addTaskBtn">Add entry</button>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; margin-bottom:10px;">
+        <span style="font-size:12px; color:#4A5568;">Filter:</span>
+        <select class="field" id="filterSubject" style="font-size:12px; padding:4px 8px;"></select>
+        <span id="taskStats" style="margin-left:auto; font-size:12px; font-family:'IBM Plex Mono', monospace; color:#4A5568;"></span>
+      </div>
+      <div id="taskList"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const COMPULSORY = ["English Essay","English (Precis & Composition)","General Science & Ability","Current Affairs","Pakistan Affairs","Islamic Studies / Comparative Religions"];
+const OPTIONAL_POOL = ["Computer Science","Economics","Political Science","International Relations","Accountancy & Auditing","Public Administration","Sociology","Governance & Public Policy","Gender Studies","English Literature"];
+const PHASES = [
+  {id:1, range:"Months 1-3", title:"Foundation", detail:"Daily reading, essay + precis practice, subject selection"},
+  {id:2, range:"Months 4-7", title:"Deep subject prep", detail:"Structured notes, past papers, topic-wise revision"},
+  {id:3, range:"Months 8-10", title:"Mock tests", detail:"Timed full-length mocks, current affairs revision"},
+  {id:4, range:"Months 11-12", title:"Final revision", detail:"Rapid revision, viva voce preparation"},
+];
+const REVISION_PLAN = [
+  {phase:"Phase 1 · Months 1-3", points:["Weekly: read 5 Dawn editorials, summarise each in 100 words","Weekly: 1 timed essay outline (30 min) + 1 precis exercise","Monthly: revise Pakistan Affairs timeline (1 era per month)","Finalise and start core textbooks for chosen optionals"]},
+  {phase:"Phase 2 · Months 4-7", points:["Subject-wise structured notes for all 6 compulsory papers","Optional subjects: 1 full topic per week per subject","Solve 3 past-paper questions weekly per subject, self-graded","Maintain a current affairs monthly digest (own notes)"]},
+  {phase:"Phase 3 · Months 8-10", points:["1 full timed paper (3 hrs) per week, rotating subjects","Peer or mentor review of essays and precis","Rapid-revise weak areas flagged from mocks","Daily current affairs — no gaps allowed this phase"]},
+  {phase:"Phase 4 · Months 11-12", points:["Full syllabus rapid revision — 1 pass per subject","2-3 full mock exams under real exam conditions","Viva voce prep: mock interviews, personality grooming","Sleep, health and stress management"]},
+];
+const RESOURCES = [
+  {subject:"English Essay", type:"Book", name:"Paragraphs & Essays — Prof. Manzoor Mirza"},
+  {subject:"English Essay", type:"Book", name:"Current Essays — AP Aamer Publications"},
+  {subject:"English (Precis & Composition)", type:"Book", name:"High School English Grammar and Composition — Wren & Martin"},
+  {subject:"English (Precis & Composition)", type:"Book", name:"Precis Writing — Abdul Basit Jasra & Naimatullah Khan Joyia"},
+  {subject:"Pakistan Affairs", type:"Book", name:"EXAM CRAM Pakistan Affairs — Adeel Niaz"},
+  {subject:"Current Affairs", type:"Book", name:"Current Affairs incl. solved CSS papers — AP Aamer Publications"},
+  {subject:"Current Affairs", type:"Habit", name:"Daily Dawn newspaper, editorial page"},
+  {subject:"International Relations", type:"Book", name:"International Affairs — Dr. Safdar Mahmood"},
+  {subject:"General", type:"Website", name:"fpsc.gov.pk — official syllabus, rules, notices"},
+  {subject:"General", type:"Website", name:"thecsspoint.com — past papers archive"},
+  {subject:"General", type:"Website", name:"cssprep.com.pk — syllabus, solved MCQs, past papers"},
+  {subject:"General", type:"Website", name:"cssexamdesk.com — free compulsory subject notes/books"},
+  {subject:"General", type:"YouTube", name:"CSS PMS with Amna — beginner guidance"},
+  {subject:"General", type:"YouTube", name:"Self Study in Pakistan — CSS officer-led guidance"},
+];
+
+const store = {
+  get(key, fallback) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch(e) { return fallback; } },
+  set(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch(e) {} },
+};
+
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function todayStr(offset=0) { const d = new Date(); d.setDate(d.getDate()+offset); return d.toISOString().slice(0,10); }
+function defaultTasks() {
+  const items = [
+    ["Read today's Dawn editorial, note key arguments","Current Affairs",0],
+    ["List 5 recent Pakistan Affairs headlines","Pakistan Affairs",0],
+    ["Read 1 chapter of chosen CS optional book","Computer Science",1],
+    ["Write a 250-word essay outline on a current topic","English Essay",1],
+    ["Precis practice: 1 passage, 1/3rd length","English (Precis & Composition)",2],
+    ["Revise 1 topic from Islamic Studies syllabus","Islamic Studies / Comparative Religions",2],
+    ["Read 1 chapter of International Relations basics","International Relations",3],
+    ["General Science & Ability: solve 15 MCQs","General Science & Ability",3],
+    ["Read Public Administration intro chapter","Public Administration",4],
+    ["Current affairs: summarise 1 major world event","Current Affairs",4],
+  ];
+  return items.map(([text,subject,offset]) => ({id:uid(), text, subject, date:todayStr(offset), done:false}));
+}
+
+let state = {
+  optionals: store.get("css-optionals", ["Computer Science","International Relations","Public Administration"]),
+  activePhase: store.get("css-phase", 1),
+  tasks: store.get("css-tasks", null) || defaultTasks(),
+  hoursLog: store.get("css-hours-log", {}),
+  targetHours: store.get("css-target-hours", 1.5),
+  filterSubject: "all",
+};
+if (!store.get("css-tasks", null)) store.set("css-tasks", state.tasks);
+
+function allSubjects() { return [...COMPULSORY, ...state.optionals]; }
+function save() {
+  store.set("css-optionals", state.optionals);
+  store.set("css-phase", state.activePhase);
+  store.set("css-tasks", state.tasks);
+  store.set("css-hours-log", state.hoursLog);
+  store.set("css-target-hours", state.targetHours);
+}
+function computeStreak() {
+  let streak = 0, cursor = 0;
+  while (true) {
+    const day = todayStr(-cursor);
+    if ((state.hoursLog[day] || 0) >= state.targetHours) { streak++; cursor++; } else break;
+  }
+  return streak;
+}
+
+function render() {
+  const todayTasks = state.tasks.filter(t => t.date === todayStr());
+  const doneToday = todayTasks.filter(t => t.done).length;
+  document.getElementById("todaySummary").textContent = `Today's entries: ${doneToday}/${todayTasks.length} complete`;
+
+  document.getElementById("phaseGrid").innerHTML = PHASES.map(p => `
+    <button class="phase-btn ${state.activePhase===p.id?'active':''}" data-phase="${p.id}">
+      <div class="phase-range">${p.range}</div>
+      <div class="phase-title">${p.title}</div>
+      <div class="phase-detail">${p.detail}</div>
+    </button>`).join("");
+  document.querySelectorAll(".phase-btn").forEach(b => b.onclick = () => { state.activePhase = parseInt(b.dataset.phase); save(); render(); });
+
+  document.getElementById("streakNum").textContent = computeStreak() + (computeStreak()===1?" day":" days");
+  document.getElementById("hoursSummary").innerHTML = `Today logged: <strong>${state.hoursLog[todayStr()]||0} hrs</strong> · Target: ${state.targetHours} hrs`;
+  document.getElementById("targetInput").value = state.targetHours;
+
+  document.getElementById("revisionGrid").innerHTML = REVISION_PLAN.map(b => `
+    <div class="card"><div class="res-type">${b.phase}</div>
+    <ul style="margin:0; padding-left:18px; font-size:13px; line-height:1.7; color:#33415C;">
+      ${b.points.map(p => `<li>${p}</li>`).join("")}
+    </ul></div>`).join("");
+
+  const types = ["Book","Website","YouTube","Habit"];
+  document.getElementById("resourceList").innerHTML = types.map(type => {
+    const items = RESOURCES.filter(r => r.type === type);
+    if (!items.length) return "";
+    return `<div style="margin-bottom:16px;"><div class="res-type">${type==="Habit"?"Daily habit":type+"s"}</div>
+      ${items.map(r => `<div class="res-row"><span class="res-subj">${r.subject}</span><span>${r.name}</span></div>`).join("")}
+    </div>`;
+  }).join("");
+
+  document.getElementById("compulsoryPills").innerHTML = COMPULSORY.map(c => `<span class="pill">${c}</span>`).join("");
+  const optMarks = state.optionals.length * 200;
+  document.getElementById("optionalLabel").textContent = `Optional · pick subjects totalling 600 marks (200 each) — currently ${optMarks}/600`;
+  document.getElementById("optionalPills").innerHTML = OPTIONAL_POOL.map(name => {
+    const on = state.optionals.includes(name);
+    return `<button class="pill-btn ${on?'on':''}" data-opt="${name}">${name}</button>`;
+  }).join("");
+  document.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => {
+    const name = b.dataset.opt;
+    state.optionals = state.optionals.includes(name) ? state.optionals.filter(o=>o!==name) : [...state.optionals, name];
+    save(); render();
+  });
+
+  const subjOptionsHtml = allSubjects().map(s => `<option value="${s}">${s}</option>`).join("");
+  document.getElementById("newTaskSubject").innerHTML = subjOptionsHtml;
+  document.getElementById("filterSubject").innerHTML = `<option value="all">All subjects</option>` + subjOptionsHtml;
+  document.getElementById("filterSubject").value = state.filterSubject;
+
+  const visible = state.filterSubject === "all" ? state.tasks : state.tasks.filter(t => t.subject === state.filterSubject);
+  const totalDone = state.tasks.filter(t=>t.done).length;
+  const rate = state.tasks.length ? Math.round(totalDone/state.tasks.length*100) : 0;
+  document.getElementById("taskStats").textContent = `${totalDone}/${state.tasks.length} closed · ${rate}%`;
+  document.getElementById("taskList").innerHTML = visible.length ? visible.map(t => `
+    <div class="task-row">
+      <button class="check ${t.done?'done':''}" data-id="${t.id}" data-act="toggle">${t.done?'✓':''}</button>
+      <div style="flex:1;">
+        <div style="font-size:14px; text-decoration:${t.done?'line-through':'none'}; color:${t.done?'#8A8776':'#1F2A3C'};">${t.text}</div>
+        <div style="font-size:11px; color:#B8860B; font-family:'IBM Plex Mono', monospace;">${t.subject} · ${t.date}</div>
+      </div>
+      <button data-id="${t.id}" data-act="remove" style="border:none; background:none; color:#A23B2E; cursor:pointer; font-size:13px;">remove</button>
+    </div>`).join("") : `<div style="font-size:13px; color:#8A8776; padding:16px 4px;">No entries filed yet. Add today's first task above.</div>`;
+
+  document.querySelectorAll("[data-act='toggle']").forEach(b => b.onclick = () => {
+    const t = state.tasks.find(x=>x.id===b.dataset.id); if (t) t.done = !t.done; save(); render();
+  });
+  document.querySelectorAll("[data-act='remove']").forEach(b => b.onclick = () => {
+    state.tasks = state.tasks.filter(x=>x.id!==b.dataset.id); save(); render();
+  });
+}
+
+document.getElementById("logHoursBtn").onclick = () => {
+  const val = parseFloat(document.getElementById("hoursInput").value);
+  if (isNaN(val) || val < 0) return;
+  state.hoursLog[todayStr()] = val;
+  document.getElementById("hoursInput").value = "";
+  save(); render();
+};
+document.getElementById("targetInput").onchange = (e) => { state.targetHours = parseFloat(e.target.value)||0; save(); render(); };
+document.getElementById("addTaskBtn").onclick = () => {
+  const text = document.getElementById("newTaskInput").value.trim();
+  if (!text) return;
+  const subject = document.getElementById("newTaskSubject").value;
+  state.tasks.unshift({id:uid(), text, subject, date:todayStr(), done:false});
+  document.getElementById("newTaskInput").value = "";
+  save(); render();
+};
+document.getElementById("newTaskInput").onkeydown = (e) => { if (e.key==="Enter") document.getElementById("addTaskBtn").click(); };
+document.getElementById("filterSubject").onchange = (e) => { state.filterSubject = e.target.value; render(); };
+
+const savedKey = store.get("css-api-key", "");
+document.getElementById("apiKeyInput").value = savedKey;
+document.getElementById("apiKeyInput").onchange = (e) => store.set("css-api-key", e.target.value.trim());
+
+document.getElementById("askGuideBtn").onclick = async () => {
+  const apiKey = document.getElementById("apiKeyInput").value.trim();
+  const input = document.getElementById("aiInput").value.trim();
+  const replyBox = document.getElementById("aiReply");
+  if (!input) return;
+  if (!apiKey) {
+    replyBox.style.display = "block";
+    replyBox.textContent = "Is standalone version mein AI guide chalane ke liye apni Anthropic API key daalni hogi (console.anthropic.com se).";
+    return;
+  }
+  const btn = document.getElementById("askGuideBtn");
+  btn.textContent = "Sochte huey..."; btn.disabled = true;
+  const pending = state.tasks.filter(t=>!t.done).slice(0,10).map(t=>`${t.date} [${t.subject}] ${t.text}`).join("\n");
+  const phase = PHASES.find(p=>p.id===state.activePhase);
+  const systemPrompt = `You are a senior CSS (Central Superior Services, Pakistan/FPSC) exam preparation guide. Respond ONLY with a single valid JSON object, no markdown fences, no preamble. Shape:
+{"reply": "2-3 sentence encouraging, practical response in the same mix of Roman Urdu and English the student used", "newTasks": [{"text": "short task", "subject": "one of: ${allSubjects().join(", ")}", "daysFromToday": 0}]}
+newTasks should have 0-5 items, only when the message calls for it.`;
+  const userPrompt = `Current phase: ${phase.title} (${phase.range}). Optional subjects: ${state.optionals.join(", ")}. Streak: ${computeStreak()} days, target ${state.targetHours} hrs/day. Pending tasks:\n${pending||"none"}\nStudent says: "${input}"`;
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-api-key": apiKey, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" },
+      body: JSON.stringify({ model: "claude-sonnet-4-6", max_tokens: 1000, system: systemPrompt, messages: [{role:"user", content:userPrompt}] }),
+    });
+    const data = await res.json();
+    const text = (data.content||[]).map(b=>b.text||"").join("").trim();
+    const parsed = JSON.parse(text.replace(/```json|```/g,"").trim());
+    replyBox.style.display = "block";
+    replyBox.textContent = parsed.reply || "";
+    if (Array.isArray(parsed.newTasks)) {
+      parsed.newTasks.forEach(nt => state.tasks.unshift({
+        id: uid(), text: nt.text,
+        subject: allSubjects().includes(nt.subject) ? nt.subject : allSubjects()[0],
+        date: todayStr(nt.daysFromToday||0), done: false,
+      }));
+      save(); render();
+    }
+  } catch (e) {
+    replyBox.style.display = "block";
+    replyBox.textContent = "Connect nahi ho saka — API key check karein ya dobara try karein.";
+  }
+  document.getElementById("aiInput").value = "";
+  btn.textContent = "Ask guide"; btn.disabled = false;
+};
+
+render();
+</script>
+</body>
+</html>
